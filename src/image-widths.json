@@ -1,0 +1,33 @@
+{
+  "widths": [
+    256,
+    420,
+    640,
+    800,
+    1024,
+    1280,
+    1600
+  ],
+  "sizes": {
+    "/images/advisory.webp": 508,
+    "/images/apartments.webp": 622,
+    "/images/array.webp": 508,
+    "/images/boulevard.webp": 1536,
+    "/images/farm.webp": 622,
+    "/images/fields.webp": 622,
+    "/images/garden.webp": 508,
+    "/images/interiors.webp": 622,
+    "/images/living.webp": 508,
+    "/images/office.webp": 622,
+    "/images/paddy.webp": 508,
+    "/images/parcel.webp": 508,
+    "/images/plans.webp": 622,
+    "/images/plots.webp": 622,
+    "/images/retail.webp": 508,
+    "/images/solar.webp": 622,
+    "/images/villa.webp": 1672,
+    "/images/workspace.webp": 508,
+    "/scene/hyderabad.webp": 1920,
+    "/scene/telangana.webp": 1120
+  }
+}

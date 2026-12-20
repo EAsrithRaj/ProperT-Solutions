@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.wrangler/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+*.blend[0-9]
+__pycache__/
+.ruff_cache/
+artwork/build/

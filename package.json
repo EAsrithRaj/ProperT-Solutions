@@ -1,0 +1,44 @@
+{
+  "name": "propert-solutions",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "prepare:images": "node artwork/sizes.mjs",
+    "prepare:hero": "node artwork/web-poster.mjs",
+    "prepare:previews": "node scripts/previews.mjs",
+    "test": "playwright test",
+    "measure": "node scripts/measure.mjs",
+    "preview": "serve out --listen tcp://127.0.0.1:4173 --no-etag --no-clipboard --no-request-logging --no-port-switching"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource/instrument-serif": "^5.2.0",
+    "@react-three/fiber": "^9.3.0",
+    "next": "^16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.185.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.185.0",
+    "postcss": "^8.5.0",
+    "meshoptimizer": "1.1.1",
+    "sharp": "0.35.6",
+    "serve": "^14.2.4",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.2"
+  }
+}

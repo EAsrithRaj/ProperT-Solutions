@@ -1,0 +1,321 @@
+.journal-feature .story-large {
+  display: grid;
+  grid-template-columns: 59% 1fr;
+  align-items: center;
+  background: var(--warm);
+  gap: 0;
+}
+.journal-feature .story-large .picture {
+  margin: 0;
+  aspect-ratio: 1.4;
+  min-height: 100%;
+}
+.journal-feature .story-large > div {
+  padding: clamp(37px, 4vw, 76px);
+}
+.journal-feature .story-large .story-title {
+  margin-top: 25px;
+  font-size: clamp(46px, 4.4vw, 82px);
+  line-height: 1.06;
+}
+.journal-feature .story-large p {
+  margin-top: 25px;
+}
+.journal-more,
+.next-story {
+  display: grid;
+  grid-template-columns: 33% 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.journal-more .journal-row .story-link {
+  padding-block: clamp(28px, 2.4vw, 44px);
+}
+.journal-more .journal-row .story-link:first-child {
+  border-top: 1px solid var(--line);
+}
+.journal-more .journal-row .story-link:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.journal-more .story-link .picture,
+.next-story .picture {
+  aspect-ratio: 1.45;
+}
+.journal-more .story-link .story-title,
+.next-story .story-title {
+  font-size: clamp(36px, 3.35vw, 62px);
+}
+.article {
+  padding-block: clamp(32px, 3vw, 65px) var(--space);
+}
+.article-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.article header {
+  max-width: 76%;
+  margin: clamp(48px, 5vw, 95px) auto;
+  text-align: center;
+}
+.article h1 {
+  font-size: clamp(66px, 7.3vw, 133px);
+  line-height: 1.02;
+  margin-block: 30px;
+}
+.article .byline {
+  justify-content: center;
+}
+.article header .lead {
+  max-width: 34em;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.article figure {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.article figure .picture {
+  aspect-ratio: 2.35;
+}
+.article-layout {
+  display: grid;
+  grid-template-columns: 21% minmax(0, 740px);
+  gap: 10%;
+  max-width: 1280px;
+  margin: clamp(65px, 7vw, 130px) auto 0;
+}
+.article-layout nav {
+  position: sticky;
+  top: 46px;
+  align-self: start;
+}
+.article-layout nav h2 {
+  margin-bottom: 23px;
+}
+.article-layout nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 17px;
+  padding-block: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 570;
+  line-height: 1.65;
+}
+.article-layout nav a:hover {
+  color: #a43c0c;
+}
+.article-text {
+  font-size: clamp(17px, 1.31vw, 21px);
+  line-height: 1.87;
+  color: #474541;
+  text-wrap: pretty;
+}
+.article-text > p:first-child {
+  font: 400 clamp(32px, 2.74vw, 49px)/1.27 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.article-text section {
+  margin-top: 56px;
+  scroll-margin-top: 45px;
+}
+.article-text h2 {
+  color: var(--ink);
+  font-size: clamp(40px, 3.65vw, 66px);
+  line-height: 1.07;
+  margin-bottom: 27px;
+}
+.article-text p + p {
+  margin-top: 23px;
+}
+.article-question {
+  margin-block: 62px 33px;
+  background: var(--warm);
+  color: var(--ink);
+  padding: clamp(33px, 3.75vw, 75px);
+}
+.article-question p:last-child {
+  font: italic 400 clamp(35px, 3vw, 54px)/1.17 var(--serif);
+}
+.article-text .article-footnote {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.article-service {
+  display: flex;
+  align-items: center;
+  gap: 6px 28px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-top: 22px;
+}
+.next-story {
+  padding-block: clamp(55px, 5.5vw, 109px);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 1079px) {
+  .journal-feature .story-large {
+    grid-template-columns: 51% 1fr;
+  }
+  .journal-feature .story-large .picture {
+    aspect-ratio: 1.02;
+  }
+  .article-layout {
+    grid-template-columns: 26% 1fr;
+    gap: 7%;
+  }
+}
+@media (max-width: 800px) {
+  .journal-feature .story-large {
+    display: block;
+  }
+  .journal-feature .story-large .picture {
+    aspect-ratio: 1.47;
+  }
+  .journal-feature .story-large > div {
+    padding: 25px;
+  }
+  .journal-feature .story-large .story-title {
+    font-size: clamp(36px, 8vw, 54px);
+    margin-top: 16px;
+  }
+  .journal-feature .story-large p {
+    margin-top: 16px;
+  }
+  .journal-more,
+  .next-story {
+    grid-template-columns: 1fr;
+    gap: 29px;
+  }
+  .journal-more .story-link .picture,
+  .next-story .picture {
+    aspect-ratio: 0.96;
+  }
+  .journal-more .story-link .story-title,
+  .next-story .story-title {
+    font-size: clamp(25px, 5.4vw, 38px);
+  }
+  .article {
+    padding-top: 24px;
+  }
+  .article-toolbar {
+    padding-bottom: 10px;
+  }
+  .article header {
+    max-width: 100%;
+    margin-block: 41px;
+  }
+  .article h1 {
+    font-size: clamp(48px, 11.2vw, 71px);
+    margin-block: 21px;
+  }
+  .article .byline {
+    font-size: 10px;
+  }
+  .article figure .picture {
+    aspect-ratio: 1.27;
+  }
+  .article figure .caption {
+    font-size: 11px;
+  }
+  .article-layout {
+    grid-template-columns: 1fr;
+    gap: 37px;
+    margin-top: 44px;
+  }
+  .article-layout nav {
+    position: static;
+  }
+  .article-layout nav a {
+    padding-block: 12px;
+  }
+  .article-layout nav a:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .article-text section {
+    margin-top: 43px;
+  }
+  .article-text h2 {
+    margin-bottom: 20px;
+  }
+  .article-text p + p {
+    margin-top: 18px;
+  }
+  .article-question {
+    padding: 28px 23px;
+    margin-block: 42px 26px;
+  }
+  .article-question .eyebrow {
+    font-size: 9px;
+  }
+  .article-question p:last-child {
+    font-size: 31px;
+  }
+}
+@media print {
+  .site-header,
+  .site-footer,
+  .article-toolbar,
+  .article figure,
+  .article-layout nav,
+  .article-service,
+  .next-story,
+  .closing {
+    display: none;
+  }
+  .wrap {
+    padding-inline: 0;
+  }
+  .article {
+    padding: 0;
+  }
+  .article header {
+    margin: 0 0 18pt;
+    max-width: 100%;
+  }
+  .article header::before {
+    content: "ProperTsolutions  /  Field notes";
+    display: block;
+    margin-bottom: 10pt;
+  }
+  .article h1 {
+    font-size: 34pt;
+    margin-block: 12pt;
+  }
+  .article .lead {
+    font-size: 13pt;
+  }
+  .article-layout {
+    display: block;
+    margin: 0;
+  }
+  .article-text {
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+  .article-text > p:first-child,
+  .article-question p:last-child {
+    font-size: 17pt;
+  }
+  .article-text h2 {
+    font-size: 20pt;
+    break-after: avoid;
+    margin-bottom: 9pt;
+  }
+  .article-text p + p {
+    margin-top: 10pt;
+  }
+  .article-text section {
+    margin-top: 19pt;
+  }
+  .article-question {
+    padding: 16pt 0;
+    margin: 10pt 0;
+    break-inside: avoid;
+  }
+}

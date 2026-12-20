@@ -1,0 +1,153 @@
+.about-header {
+  background: var(--warm);
+  overflow: hidden;
+}
+.about-header .wrap {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 46% 54%;
+}
+.about-title {
+  padding-block: clamp(64px, 7.6vw, 138px);
+}
+.about-header h1 {
+  font-size: clamp(85px, 8.9vw, 158px);
+  line-height: 1.01;
+}
+.about-t .signature-t {
+  display: inline-block;
+  position: static;
+  vertical-align: baseline;
+  height: 0.722em;
+  width: auto;
+}
+.about-header .lead {
+  margin-top: clamp(25px, 3.15vw, 56px);
+  max-width: 24em;
+}
+.about-lake {
+  width: 100%;
+  align-self: end;
+}
+.about-story,
+.about-values {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  gap: 7%;
+  align-items: baseline;
+}
+.about-story .statement {
+  font: 400 clamp(54px, 5.1vw, 95px)/1.08 var(--serif);
+  letter-spacing: -0.023em;
+  text-wrap: balance;
+}
+.about-story .body-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin-top: 48px;
+}
+.about-practice {
+  background: var(--warm);
+}
+.about-practice .picture {
+  aspect-ratio: 1;
+}
+.about-practice .body-copy {
+  margin-top: 31px;
+}
+.about-practice .body-copy p + p {
+  margin-top: 18px;
+}
+.about-purpose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.about-purpose p {
+  margin-top: 32px;
+  font: 400 clamp(44px, 4.2vw, 77px)/1.12 var(--serif);
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+.about-purpose em {
+  color: #a03f0e;
+}
+.about-values {
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.about-values li {
+  display: grid;
+  grid-template-columns: 13% 1fr;
+  gap: 16px;
+  padding-block: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.about-values li:first-child {
+  padding-top: 0;
+}
+.about-values .body-copy {
+  margin-top: 12px;
+  max-width: 32em;
+}
+.about-values .index-count {
+  margin-top: 7px;
+}
+@media (max-width: 1079px) {
+  .about-header h1 {
+    font-size: 8.9vw;
+  }
+  .about-story .body-copy {
+    display: block;
+  }
+  .about-story .body-copy p + p {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 800px) {
+  .about-header .wrap,
+  .about-story,
+  .about-purpose,
+  .about-values {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .about-header .wrap {
+    gap: 5px;
+  }
+  .about-title {
+    padding-block: 55px 0;
+  }
+  .about-header h1 {
+    font-size: clamp(68px, 15.5vw, 102px);
+  }
+  .about-lake {
+    max-width: 500px;
+    margin-inline: auto;
+  }
+  .about-story .statement {
+    font-size: clamp(41px, 9.3vw, 58px);
+  }
+  .about-story .body-copy {
+    margin-top: 27px;
+  }
+  .about-practice .picture {
+    aspect-ratio: 1.35;
+  }
+  .about-purpose p {
+    font-size: clamp(36px, 8vw, 52px);
+    margin-top: 19px;
+  }
+  .about-purpose {
+    gap: 47px;
+  }
+  .about-values li {
+    grid-template-columns: 8% 1fr;
+    padding-block: 26px;
+  }
+  .about-values li:first-child {
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+  }
+}

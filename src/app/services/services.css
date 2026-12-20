@@ -1,0 +1,260 @@
+.directory-intro {
+  background: var(--ink);
+  color: var(--warm);
+}
+.directory-intro .wrap {
+  padding-block: clamp(65px, 6.8vw, 118px);
+}
+.directory-intro .lead {
+  color: #e4dfd9;
+  margin-top: 32px;
+  max-width: 28em;
+}
+.directory-intro h1 {
+  font-size: clamp(64px, 7vw, 126px);
+}
+.directory-intro .drawing {
+  width: 98%;
+  margin: -10px 0 -14px;
+}
+.service-jumps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 23px;
+  border-bottom: 1px solid var(--line);
+}
+.service-jumps a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 44px;
+  font-weight: 620;
+}
+.service-jumps a:hover {
+  color: #a3400e;
+}
+.service-jumps .index-count,
+.service-steps .index-count {
+  color: #ad3f0a;
+}
+.service-group {
+  display: grid;
+  grid-template-columns: 34% 56%;
+  gap: 10%;
+  align-items: start;
+  padding-block: clamp(72px, 7.25vw, 125px);
+}
+.service-group + .service-group {
+  border-top: 1px solid var(--line);
+}
+.service-group .body-copy {
+  margin-top: 27px;
+  max-width: 24em;
+}
+.service-group .index-title {
+  font-size: clamp(33px, 3vw, 53px);
+}
+.service-group .index-link:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.service-group .index-link:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.service-scope,
+.service-role {
+  display: grid;
+  grid-template-columns: 34% 56%;
+  gap: 10%;
+  align-items: baseline;
+}
+.service-scope {
+  padding: clamp(32px, 4.25vw, 78px);
+  background: var(--warm);
+  margin-bottom: var(--space);
+}
+.service-heading {
+  padding-top: clamp(40px, 3.75vw, 74px);
+}
+.service-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #575550;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+.service-lead {
+  display: grid;
+  grid-template-columns: 54% 37%;
+  gap: 9%;
+  padding-block: clamp(56px, 6vw, 105px);
+  align-items: center;
+}
+.service-lead h1 {
+  font-size: clamp(60px, 6.45vw, 117px);
+}
+.service-lead .lead {
+  max-width: 30em;
+  margin-top: 29px;
+}
+.service-lead .button {
+  margin-top: 36px;
+}
+.service-lead .picture {
+  aspect-ratio: 1.22;
+}
+.service-lead .caption {
+  justify-content: flex-end;
+  color: var(--muted);
+  font-size: 12px;
+}
+.service-role {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(39px, 4.6vw, 81px);
+}
+.service-steps {
+  background: var(--warm);
+}
+.service-steps ol {
+  margin-top: clamp(42px, 5vw, 92px);
+}
+.service-steps li {
+  border-top: 1px solid #c9c3b9;
+  padding-top: 22px;
+}
+.service-steps h3 {
+  font-size: clamp(30px, 2.75vw, 54px);
+  margin: 22px 0;
+  line-height: 1.1;
+}
+.prepare {
+  align-items: start;
+}
+.prepare ul {
+  margin-top: 25px;
+}
+.prepare li {
+  position: relative;
+  padding: 18px 15px 18px 28px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(17px, 1.4vw, 23px);
+}
+.prepare li::before {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.prepare li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 1079px) {
+  .service-jumps a {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .service-lead {
+    grid-template-columns: 52% 42%;
+    gap: 6%;
+  }
+  .service-lead .picture {
+    aspect-ratio: 0.93;
+  }
+}
+@media (max-width: 800px) {
+  .directory-intro .wrap {
+    padding-block: 56px 39px;
+  }
+  .directory-intro .lead {
+    margin-top: 24px;
+  }
+  .directory-intro .drawing {
+    max-width: 415px;
+    margin: -7px auto 0;
+  }
+  .directory-intro h1 {
+    font-size: clamp(51px, 12.5vw, 78px);
+  }
+  .service-jumps {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .service-jumps a {
+    gap: 16px;
+  }
+  .service-jumps svg {
+    margin-left: auto;
+  }
+  .service-group,
+  .service-scope,
+  .service-role,
+  .service-lead {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .service-group {
+    padding-block: 55px;
+  }
+  .service-group .body-copy {
+    margin-top: 20px;
+  }
+  .service-group .index-title {
+    font-size: clamp(28px, 6.4vw, 37px);
+  }
+  .service-group .index-link:first-child {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .service-scope {
+    padding: 32px 23px;
+    gap: 20px;
+  }
+  .service-heading {
+    padding-top: 24px;
+  }
+  .service-route {
+    gap: 16px;
+    font-size: 12px;
+    padding-bottom: 10px;
+  }
+  .service-route .label {
+    font-size: 10px;
+    flex: none;
+    gap: 7px;
+  }
+  .service-route > span {
+    text-align: right;
+  }
+  .service-lead {
+    padding-block: 36px;
+  }
+  .service-lead h1 {
+    font-size: clamp(49px, 11.4vw, 76px);
+  }
+  .service-lead .picture {
+    aspect-ratio: 1.37;
+  }
+  .service-lead .lead {
+    margin-top: 21px;
+  }
+  .service-lead .button {
+    margin-top: 26px;
+  }
+  .service-role {
+    gap: 16px;
+  }
+  .service-steps h3 {
+    margin-block: 14px;
+  }
+  .prepare {
+    gap: 55px;
+  }
+}
