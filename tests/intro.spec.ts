@@ -7,16 +7,20 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("html")).toHaveAttribute("data-intro", "play");
+    const duration = await page.locator(".intro").evaluate((overlay) =>
+      overlay.getAnimations()[0].effect!.getComputedTiming().endTime,
+    );
+    expect(duration).toBe(2000);
     const letter = page.locator(".site-header .signature-t");
     await expect(letter).toBeVisible();
     await page.waitForFunction(() => {
       const t = document.querySelector(".site-header .signature-t")!;
-      return Number(t.getAnimations()[0]?.currentTime) > 400;
+      return Number(t.getAnimations()[0]?.currentTime) > 300;
     });
     await page.screenshot({ path: info.outputPath("intro.png") });
     await page.waitForFunction(() => {
       const t = document.querySelector(".site-header .signature-t")!;
-      return Number(t.getAnimations()[0]?.currentTime) > 1380;
+      return Number(t.getAnimations()[0]?.currentTime) > 1060;
     });
     const centered = await letter.boundingBox();
     expect(centered).not.toBeNull();
@@ -30,7 +34,9 @@ for (const width of [1440, 390]) {
 
     await page.reload();
     await expect(page.locator(".intro")).toBeHidden();
-    await page.getByRole("button", { name: "Replay intro" }).click();
+    await expect(page.getByRole("button", { name: "Replay intro" })).toHaveCount(0);
+    await page.evaluate(() => sessionStorage.removeItem("propert.intro"));
+    await page.reload();
     await page.getByRole("button", { name: "Skip intro" }).click();
     await expect(page.locator(".intro")).toBeHidden();
     await expect(letter).toBeVisible();

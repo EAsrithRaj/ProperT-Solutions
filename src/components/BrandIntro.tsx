@@ -14,7 +14,6 @@ export function BrandIntro() {
     const word = overlay.querySelector<HTMLElement>(".intro-word")!;
     const slot = word.querySelector<HTMLElement>(".intro-position")!;
     const rest = word.querySelector<HTMLElement>(".intro-rest")!;
-    const replay = document.querySelector<HTMLButtonElement>("[data-replay]");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let timeout: number | undefined;
     let frame = 0;
@@ -60,12 +59,12 @@ export function BrandIntro() {
           t,
           [
             { transform: first + " translateY(2px)", opacity: 0, color: "#20201e", offset: 0, easing: ease },
-            { transform: first, opacity: 1, color: "#20201e", offset: 0.14 },
-            { transform: first, opacity: 1, color: "#20201e", offset: 0.18 },
-            { transform: first, opacity: 1, color: "#ed6527", offset: 0.26 },
-            { transform: first, opacity: 1, color: "#ed6527", offset: 0.39, easing: ease },
-            { transform: center, opacity: 1, color: "#ed6527", offset: 0.576 },
-            { transform: center, opacity: 1, color: "#ed6527", offset: 0.696, easing: ease },
+            { transform: first, opacity: 1, color: "#20201e", offset: 0.10 },
+            { transform: first, opacity: 1, color: "#20201e", offset: 0.19 },
+            { transform: first, opacity: 1, color: "#ed6527", offset: 0.29 },
+            { transform: first, opacity: 1, color: "#ed6527", offset: 0.43, easing: ease },
+            { transform: center, opacity: 1, color: "#ed6527", offset: 0.63 },
+            { transform: center, opacity: 1, color: "#ed6527", offset: 0.72, easing: ease },
             {
               transform: transform(target.x + target.width / 2, target.y + target.height / 2, 1),
               opacity: 1,
@@ -73,7 +72,7 @@ export function BrandIntro() {
             },
           ],
           0,
-          2360,
+          1670,
         ).effect!.updateTiming({ easing: "linear" });
         animate(
           rest,
@@ -82,16 +81,15 @@ export function BrandIntro() {
             { opacity: 1, transform: "translateY(0)" },
           ],
           0,
-          330,
+          180,
         );
-        animate(rest, [{ opacity: 1 }, { opacity: 0 }], 630, 285).effect!.updateTiming({ fill: "forwards" });
+        animate(rest, [{ opacity: 1 }, { opacity: 0 }], 510, 205).effect!.updateTiming({ fill: "forwards" });
         logo
           .querySelectorAll(".brand-symbol, .brand-name img")
-          .forEach((element, i) => animate(element, [{ opacity: 0 }, { opacity: 1 }], 1515 + i * 135, 470));
-        const fade = animate(overlay, [{ opacity: 1 }, { opacity: 0 }], 2340, 560);
+          .forEach((element, i) => animate(element, [{ opacity: 0 }, { opacity: 1 }], 1150 + i * 90, 340));
+        const fade = animate(overlay, [{ opacity: 1 }, { opacity: 0 }], 1660, 340);
         fade.onfinish = end;
       } catch {
-        replay?.removeAttribute("data-ready");
         end();
       }
     }
@@ -102,7 +100,7 @@ export function BrandIntro() {
       if (reduced.matches || !Element.prototype.animate) return end();
       window.scrollTo({ top: 0, behavior: "instant" });
       root.dataset.intro = "start";
-      timeout = window.setTimeout(end, 3300);
+      timeout = window.setTimeout(end, 2400);
       frame = requestAnimationFrame(run);
     }
 
@@ -112,8 +110,6 @@ export function BrandIntro() {
 
     finishRef.current = end;
     if (root.dataset.intro === "start") begin();
-    if (typeof Element.prototype.animate === "function") replay?.setAttribute("data-ready", "");
-    replay?.addEventListener("click", begin);
     window.addEventListener("keydown", onKey);
     window.addEventListener("wheel", end, { passive: true });
     window.addEventListener("touchmove", end, { passive: true });
@@ -125,8 +121,6 @@ export function BrandIntro() {
         cancelAnimationFrame(frame);
         window.clearTimeout(timeout);
       } else end();
-      replay?.removeAttribute("data-ready");
-      replay?.removeEventListener("click", begin);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("wheel", end);
       window.removeEventListener("touchmove", end);

@@ -28,7 +28,7 @@ test.beforeEach(async ({ page }) => {
 test("The sitemap covers every public route and is advertised to crawlers", async ({ request }) => {
   const index = await request.get("/sitemap.xml");
   const entries = (await index.text()).match(/<loc>([^<]+)<\/loc>/g) || [];
-  expect(entries).toHaveLength(30);
+  expect(entries).toHaveLength(29);
   for (const route of paths) expect(entries).toContain(`<loc>${siteUrl}${route}</loc>`);
   expect(await (await request.get("/robots.txt")).text()).toContain(siteUrl + "/sitemap.xml");
 });
@@ -188,14 +188,16 @@ test("Desktop navigation and interactive property and service links", async ({ p
     await expect(item).toHaveAttribute("data-current", "true");
     await expect(page.locator(".showcase-photo")).toHaveAttribute("href", `/properties/${slug}/`);
   }
-  for (const header of await page.locator(".service-details summary").all()) {
+  for (const [group, header] of (await page.locator(".service-details summary").all()).entries()) {
     if (await header.evaluate((el) => !el.parentElement?.hasAttribute("open"))) await header.click();
     await expect(page.locator(".service-details[open]")).toHaveCount(1);
-    await expect(page.locator(".service-details[open] a")).toHaveCount(3);
+    await expect(page.locator(".service-details[open] a")).toHaveCount(services.filter((item) => item.group === group).length);
+    await expect(page.getByText("Builder & Developer Connections", { exact: true })).toHaveCount(0);
   }
   await page.getByRole("link", { name: "Explore all services" }).click();
   await expect(page).toHaveURL("/services/");
   await expect(page.locator(".service-group .index-link")).toHaveCount(services.length);
+  await expect(page.getByText("Builder & Developer Connections", { exact: true })).toHaveCount(0);
   await page.locator(".service-jumps a").last().click();
   await expect(page.locator("#group-3")).toBeInViewport();
   await page.locator(".footer-base").getByText("Back to top").click();
@@ -287,3 +289,29 @@ for (const width of [1366, 375]) {
     expect(Object.fromEntries(findings)).toEqual({});
   });
 }
+
+test("Property guides have equal card and image sizes across the responsive grid", async ({ page }) => {
+  for (const width of [1440, 1024, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/properties/");
+    const cards = page.locator(".category-collection .collection-link");
+    await expect(cards).toHaveCount(5);
+    const rectangles = await cards.evaluateAll((elements) => elements.map((element) => {
+      const card = element.getBoundingClientRect();
+      const image = element.querySelector(".picture")!.getBoundingClientRect();
+      return { width: card.width, height: card.height, imageWidth: image.width, imageHeight: image.height, left: card.left, right: card.right };
+    }));
+    for (const rectangle of rectangles) {
+      for (const key of ["width", "height", "imageWidth", "imageHeight"] as const) {
+        expect(Math.abs(rectangle[key] - rectangles[0][key]), `${width} ${key}`).toBeLessThan(1);
+      }
+    }
+    const last = rectangles.at(-1)!;
+    if (width >= 601 && width <= 1079) {
+      expect(last.left + last.right).toBeCloseTo(width, 0);
+    }
+    if (width > 1079) {
+      expect(rectangles[3].left + last.right).toBeCloseTo(width, 0);
+    }
+  }
+});

@@ -177,32 +177,6 @@ export const services: Service[] = [
     article: "owner-visit-notes",
   },
   {
-    slug: "builders-and-developers",
-    name: "Builder & Developer Connections",
-    group: 1,
-    delivery: "Direct coordination",
-    image: "apartments",
-    summary: "Meet builders or developers whose work is relevant to your proposed home, site or development.",
-    scope:
-      "ProperTsolutions coordinates introductions and helps structure the discussion. Review credentials, commercial terms and contracts independently before appointing a provider.",
-    steps: [
-      [
-        "Describe the opportunity",
-        "Explain the location, scale and whether you are exploring an existing project or a new development.",
-      ],
-      [
-        "Arrange introductions",
-        "Identify who is best placed to discuss the site, programme and intended use.",
-      ],
-      [
-        "Compare proposals",
-        "Use a common brief to ask about past work, inclusions, exclusions and who will manage delivery.",
-      ],
-    ],
-    bring: ["Locality and approximate size", "Intended use", "Stage of planning"],
-    article: "walking-an-open-plot",
-  },
-  {
     slug: "construction-and-development",
     name: "Construction & Development",
     group: 2,

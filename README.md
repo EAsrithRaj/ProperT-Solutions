@@ -2,7 +2,7 @@
 
 **Beyond Properties. Towards Possibilities.**
 
-A local, static website for a Hyderabad real estate business. The home page opens with the Telangana reveal, followed by an interactive model of Hussain Sagar. The site includes 30 public pages and a custom missing-page screen. The property pages are illustrated guides. There is no live inventory.
+A local, static website for a Hyderabad real estate business. The home page opens with the Telangana reveal, followed by an interactive model of Hussain Sagar. The site includes 29 public pages and a custom missing-page screen. The property pages are illustrated guides. There is no live inventory.
 
 ## Open the site
 
@@ -24,9 +24,9 @@ The development server skips Turbopack’s disk cache because a stale entry caus
 
 ## Review the experience
 
-- [Home](http://127.0.0.1:4173/) plays a 2.9-second introduction on the first direct visit to the home page in a tab. Use **Skip intro** or Escape to exit. Use **Replay intro** at the lower right of the opening section to watch it again. A link to a specific section skips the introduction.
+- [Home](http://127.0.0.1:4173/) plays a 2-second introduction on the first direct visit to the home page in a tab. Use **Skip intro** or Escape to exit. A link to a specific section skips the introduction.
 - Move the pointer across the scene or swipe horizontally on the lake. The viewpoint changes while the figure remains still. Use the circular control to pause the water and camera. Reduced motion and supported browser data-saving preferences use the static render. Reduced motion also disables intro playback.
-- [About](http://127.0.0.1:4173/about/) explains the orange T and the company’s approach. [Properties](http://127.0.0.1:4173/properties/) covers homes, commercial space, plots, agricultural land and farmhouses. [Services](http://127.0.0.1:4173/services/) links to nine individual service pages.
+- [About](http://127.0.0.1:4173/about/) explains the orange T and the company’s approach. [Properties](http://127.0.0.1:4173/properties/) covers homes, commercial space, plots, agricultural land and farmhouses. [Services](http://127.0.0.1:4173/services/) links to eight individual service pages.
 - [Insights](http://127.0.0.1:4173/insights/) includes six original, printable articles. [List Your Property](http://127.0.0.1:4173/list-your-property/) and [Contact Us](http://127.0.0.1:4173/contact/) lead to separate enquiry drafts. The footer links to the privacy policy, terms and disclaimer.
 - The [offline review](review/index.html) puts desktop and mobile recordings side by side and opens full-page captures. The [review notes](review/README.md) contain test results. The [artwork notes](artwork/README.md) explain the logo, original 3D model, image sources and rebuilding process.
 
@@ -106,12 +106,12 @@ The site was checked locally in the [Cloudflare Pages emulator](https://develope
 CI=true WRANGLER_SEND_METRICS=false pnpm dlx wrangler@4.176.0 pages dev out --ip 127.0.0.1 --port 8788 --no-install-skills
 ```
 
-Cloudflare’s [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) list 500 builds per month on Free, one concurrent build, a 20-minute timeout, 20,000 files per site and 25 MiB per asset. This export has 309 files and the largest is 2.59 MiB. Run Blender separately from hosting builds. No cloud deployment, domain configuration or account setup was performed.
+Cloudflare’s [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) list 500 builds per month on Free, one concurrent build, a 20-minute timeout, 20,000 files per site and 25 MiB per asset. This export has 304 files and the largest is 2.59 MiB. Run Blender separately from hosting builds. No cloud deployment, domain configuration or account setup was performed.
 
 ## Outstanding business decisions and limits
 
 1. Supply the public contact details and respondent links before enabling real submissions. Check the destination, privacy notice and who can see each response.
-2. Confirm the service delivery descriptions. The copy treats property advisory, registration assistance and developer introductions as direct support. It presents specialist work as facilitated. The experience statement refers to senior professionals, based on the business brief.
+2. Confirm the service delivery descriptions. The copy treats property advisory and registration assistance as direct support. It presents specialist work as facilitated. The experience statement refers to senior professionals, based on the business brief.
 3. Review the illustrative assets and the public-use rights of the earlier project’s files. There are no real listings, quoted prices, registration numbers, investment promises, client endorsements or team biographies on the site.
 4. Confirm the canonical address `https://www.propertsolutions.in` from the supplied logo. If needed, change `siteUrl` in [site.ts](src/content/site.ts) and regenerate previews. Review the sample articles and legal pages against actual business practices and any future forms before publication.
 5. The Hyderabad model is an original interpretation. The skyline and distances are composed for the hero. Check the live scene on representative Android and iOS hardware before a public launch. A current React Three Fiber dependency emits a Three.js clock deprecation warning when starting a canvas. The tested production site can render and pause normally.

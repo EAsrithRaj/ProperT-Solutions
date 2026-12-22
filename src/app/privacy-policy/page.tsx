@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       sections={[
         [
           "Information in your draft",
-          "Depending on the enquiry, you may enter a property type or service, general location, approximate area, timing and notes. A name and reply details are optional. The website uses what you type to prepare your summary in the current page. It has no submission database and does not save drafts to browser storage.",
+          "Depending on the enquiry, you may enter a property type or service, general location, approximate area, timing and notes. Your full name and phone number are required to prepare a draft. An email address and all other details are optional. The website uses what you type to prepare your summary in the current page. It has no submission database and does not save drafts to browser storage.",
         ],
         [
           "Your copies",

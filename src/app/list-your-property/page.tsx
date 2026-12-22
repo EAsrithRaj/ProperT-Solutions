@@ -9,7 +9,7 @@ import "../enquiries.css";
 export const metadata = pageMeta(
   "List Your Property",
   "/list-your-property/",
-  "Planning to sell in Hyderabad? Prepare an owner enquiry and decide which property details to share privately.",
+  "Planning to sell, rent or lease in Hyderabad? Prepare an owner enquiry and decide which property details to share privately.",
 );
 
 export default function OwnerPage() {
@@ -23,7 +23,7 @@ export default function OwnerPage() {
               List your <em>property.</em>
             </h1>
             <p className="lead">
-              Considering a sale? Start with a short description of your property and when you’d like to move
+              Considering a sale, rent or lease? Start with a short description of your property and when you’d like to move
               forward.
             </p>
             <a className="button" href="#owner-enquiry">

@@ -73,20 +73,31 @@ for (const { intent, url, link, expected } of cases) {
       );
     else await expect(page.getByText("Address pending")).toBeVisible();
     if (intent === "sell") {
-      await page.getByRole("button", { name: "Review draft" }).click();
-      await expect(page.locator("select:invalid")).toHaveCount(1);
+      for (const option of ["Sale", "Rent", "Lease"]) await expect(form.getByRole("checkbox", { name: option, exact: true })).toBeVisible();
+      await form.getByRole("checkbox", { name: "Sale", exact: true }).check();
+      await form.getByRole("checkbox", { name: "Lease", exact: true }).check();
       await page.getByLabel("Property type").selectOption("farmhouses");
       await page.getByLabel("Locality").fill("Nagole");
       await page.getByLabel("Approx. area").fill("287.5");
       await page.getByLabel("Unit").selectOption("sq yd");
     }
-    if (intent === "general") {
-      await form.locator("textarea").fill("  ");
-      await form.getByRole("button", { name: "Review draft" }).click();
-      await expect(form.locator("textarea:invalid")).toHaveCount(1);
-    }
+    await expect(form.locator("[required]")).toHaveCount(2);
+    await form.getByRole("button", { name: "Review draft" }).click();
+    await expect(form.getByLabel("Full Name")).toBeFocused();
+    await form.getByLabel("Full Name").fill("  ");
+    await form.getByLabel("Phone Number").fill("+91 (90000) 00000");
+    await form.getByRole("button", { name: "Review draft" }).click();
+    await expect(form.getByLabel("Full Name")).toBeFocused();
+    await form.getByLabel("Full Name").fill("Test reader");
+    await form.getByLabel("Phone Number").fill("  ");
+    await form.getByRole("button", { name: "Review draft" }).click();
+    await expect(form.getByLabel("Phone Number")).toBeFocused();
+    await form.getByLabel("Phone Number").fill("+91 (90000) 00000");
+    await form.getByLabel("Email address", { exact: true }).fill("invalid");
+    await form.getByRole("button", { name: "Review draft" }).click();
+    await expect(form.getByLabel("Email address", { exact: true })).toBeFocused();
+    await form.getByLabel("Email address", { exact: true }).fill("");
     await form.locator("textarea").fill(marker);
-    await form.getByLabel("Your name").fill("Test reader");
     await form.getByRole("button", { name: "Review draft" }).click();
     const text = page.getByLabel("Enquiry draft");
     await expect(page.getByText("Nothing has been sent.")).toBeVisible();
@@ -94,6 +105,8 @@ for (const { intent, url, link, expected } of cases) {
     const draft = await text.inputValue();
     expect(draft).toContain(marker);
     expect(draft).toContain(expected);
+    expect(draft).toContain("Phone — +91 (90000) 00000");
+    if (intent === "sell") expect(draft).toContain("Transaction types — Sale, Lease");
     await page.getByRole("button", { name: "Copy draft" }).click();
     await expect(page.getByRole("status")).toHaveText("Draft copied to your clipboard.");
     expect(await page.evaluate(() => Reflect.get(window, "copiedDraft"))).toEqual(draft);
@@ -107,7 +120,12 @@ for (const { intent, url, link, expected } of cases) {
     await form.getByRole("button", { name: "Review draft" }).click();
     await page.getByRole("button", { name: "Clear draft" }).click();
     await expect(form.locator("textarea")).toHaveValue("");
-    await expect(form.getByLabel("Your name")).toHaveValue("");
+    await expect(form.getByLabel("Full Name")).toHaveValue("");
+    await expect(form.getByLabel("Phone Number")).toHaveValue("");
+    await form.getByLabel("Full Name").fill("Test reader");
+    await form.getByLabel("Phone Number").fill("+44 20 1234 5678");
+    await form.getByRole("button", { name: "Review draft" }).click();
+    expect(await page.getByLabel("Enquiry draft").inputValue()).toContain("Phone — +44 20 1234 5678");
     expect(
       await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.cookie])),
     ).not.toContain(marker);
@@ -140,8 +158,12 @@ test("Unrecognised URL selections are ignored and a blocked clipboard has a manu
     });
   });
   await page.goto("/contact/?intent=other&service=invalid");
+  await page.getByLabel("Full Name").fill("Test reader");
+  await page.getByLabel("Phone Number").fill("90000 00000");
+  await page.getByLabel("Email address", { exact: true }).fill("test@example.com");
   await page.getByLabel("Your question").fill("Question requiring a follow-up");
   await page.getByRole("button", { name: "Review draft" }).click();
+  expect(await page.getByLabel("Enquiry draft").inputValue()).toContain("Email — test@example.com");
   await page.getByRole("button", { name: "Copy draft" }).click();
   await expect(page.getByRole("status")).toContainText("device’s Copy command");
   await expect(page.getByLabel("Enquiry draft")).toBeFocused();

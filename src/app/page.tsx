@@ -45,9 +45,6 @@ export default function Home() {
           <a href="#businesses" className="label">
             <Arrow direction="down" width="16" /> Scroll to explore
           </a>
-          <button className="replay" type="button" data-replay>
-            Replay intro
-          </button>
         </div>
       </section>
       <HomeContent />

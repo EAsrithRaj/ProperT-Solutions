@@ -437,14 +437,6 @@ h3 em {
   font-size: 10px;
   padding-block: 10px;
 }
-.replay {
-  font-size: 13px;
-  font-weight: 600;
-  padding: 10px 0;
-}
-.replay:not([data-ready]) {
-  visibility: hidden;
-}
 .footer-main {
   display: grid;
   grid-template-columns: 1.8fr 1fr 1fr;
@@ -500,8 +492,7 @@ h3 em {
   gap: 6px;
 }
 .footer-base a:hover,
-.footer-links a:hover,
-.replay:hover {
+.footer-links a:hover {
   color: #b4430b;
 }
 
@@ -729,7 +720,6 @@ h3 em {
     transition-duration: 0s !important;
     animation-duration: 0s !important;
   }
-  .replay,
   [data-intro] .intro {
     display: none;
   }

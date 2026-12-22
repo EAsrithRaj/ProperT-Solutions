@@ -34,7 +34,7 @@ test("The first letter turns orange and the rest disappear before it travels", a
         x: left + width / 2,
       };
     }
-    return [at(360), at(620), at(916), at(1490)];
+    return [at(200), at(490), at(715), at(1110)];
   });
   expect(frames[0].color).toBe("rgb(32, 32, 30)");
   expect(frames[1].color).toBe("rgb(237, 101, 39)");
@@ -44,7 +44,9 @@ test("The first letter turns orange and the rest disappear before it travels", a
   expect(frames[3].x).toBeCloseTo(page.viewportSize()!.width / 2, 0);
   await page.keyboard.press("Escape");
   await expect(page.locator(".intro")).toBeHidden();
-  await page.getByRole("button", { name: "Replay intro" }).click();
+  await expect(page.getByRole("button", { name: "Replay intro" })).toHaveCount(0);
+  await page.evaluate(() => sessionStorage.removeItem("propert.intro"));
+  await page.reload();
   await expect(page.locator(".intro")).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.locator(".intro")).toBeHidden();
@@ -91,7 +93,7 @@ test("Data saver and reduced motion avoid fetching the 3D model", async ({ brows
       if (saveData) Object.defineProperty(navigator, "connection", { value: { saveData: true } });
     }, saveData);
     await page.goto("/");
-    await expect(page.locator("[data-replay]")).toHaveAttribute("data-ready", "");
+    await expect(page.locator("[data-replay]")).toHaveCount(0);
     await expect(page.locator(".hero-print")).toHaveCSS("opacity", "1");
     await expect(page.locator(".hero-scene")).toHaveCount(0);
     expect(models).toEqual([]);
@@ -138,7 +140,7 @@ test("Losing the WebGL context after startup restores the poster", async ({ page
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("Scene and intro controls stay clear of each other on short and wide screens", async ({ page }) => {
+test("Scene control remains clickable on short and wide screens", async ({ page }) => {
   await openScene(page);
   for (const [width, height] of [
     [1440, 768],
@@ -150,11 +152,8 @@ test("Scene and intro controls stay clear of each other on short and wide screen
     [320, 568],
   ]) {
     await page.setViewportSize({ width, height });
-    const pause = (await page.locator(".motion-toggle").boundingBox())!;
-    const replay = (await page.locator("[data-replay]").boundingBox())!;
-    expect(replay.y - pause.y - pause.height, `${width}x${height} gap`).toBeGreaterThan(3);
     await page.locator(".motion-toggle").click({ trial: true });
-    await page.locator("[data-replay]").click({ trial: true });
+    await expect(page.locator("[data-replay]")).toHaveCount(0);
   }
 });
 
@@ -165,6 +164,8 @@ test("Interactive states remain accessible in the scene, menu and draft review",
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await audit(page);
   await page.getByRole("navigation", { name: "Main", exact: true }).getByText("Contact Us").click();
+  await page.getByLabel("Full Name").fill("Test reader");
+  await page.getByLabel("Phone Number").fill("+91 90000 00000");
   await page.getByLabel("Your question").fill("Please tell me about office visits.");
   await page.getByRole("button", { name: "Review draft" }).click();
   await expect(page.getByRole("heading", { name: "Review your draft" })).toBeFocused();

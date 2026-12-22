@@ -35,12 +35,12 @@ export default function PropertiesPage() {
                 {name} <Arrow direction="out" width="30" height="30" />
               </h2>
               <p>{examples}</p>
-              {(index === 0 || index === 4) && <p className="body-copy">{summary}</p>}
+              <p className="body-copy">{summary}</p>
             </div>
           </SiteLink>
         ))}
       </div>
-      <EnquiryCTA href="/contact/?intent=buy" action="Buying or Investing">
+      <EnquiryCTA href="/contact/?intent=buy" action="Let's talk">
         Tell us what <em>you’re looking for.</em>
       </EnquiryCTA>
     </>
