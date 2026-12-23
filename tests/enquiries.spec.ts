@@ -26,7 +26,7 @@ const cases = [
     link: "Enquire about this service",
     expected: "Property Advisory",
   },
-  { intent: "sell", url: "/list-your-property/", link: "Prepare owner enquiry", expected: "287.5 sq yd" },
+  { intent: "sell", url: "/list-your-property/", link: "Submit Property Enquiry", expected: "287.5 sq yd" },
   { intent: "general", url: "/contact/", link: "", expected: "General enquiry" },
 ] as const;
 
@@ -45,6 +45,10 @@ for (const { intent, url, link, expected } of cases) {
     if (intent === "service" || intent === "sell") await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(url);
     if (link) await page.getByRole("link", { name: link, exact: true }).click();
+    if (intent === "sell") {
+      await expect(page).toHaveURL("/contact/?intent=sell");
+      await expect(page.getByRole("link", { name: "Sell property", exact: true })).toHaveAttribute("aria-current", "page");
+    }
     const form = page.locator(".enquiry-form");
     await expect(form).toBeVisible();
     async function checkDestination() {
@@ -75,6 +79,7 @@ for (const { intent, url, link, expected } of cases) {
     if (intent === "sell") {
       for (const option of ["Sale", "Rent", "Lease"]) await expect(form.getByRole("checkbox", { name: option, exact: true })).toBeVisible();
       await form.getByRole("checkbox", { name: "Sale", exact: true }).check();
+      await form.getByRole("checkbox", { name: "Rent", exact: true }).check();
       await form.getByRole("checkbox", { name: "Lease", exact: true }).check();
       await page.getByLabel("Property type").selectOption("farmhouses");
       await page.getByLabel("Locality").fill("Nagole");
@@ -106,7 +111,7 @@ for (const { intent, url, link, expected } of cases) {
     expect(draft).toContain(marker);
     expect(draft).toContain(expected);
     expect(draft).toContain("Phone — +91 (90000) 00000");
-    if (intent === "sell") expect(draft).toContain("Transaction types — Sale, Lease");
+    if (intent === "sell") expect(draft).toContain("Transaction types — Sale, Rent, Lease");
     await page.getByRole("button", { name: "Copy draft" }).click();
     await expect(page.getByRole("status")).toHaveText("Draft copied to your clipboard.");
     expect(await page.evaluate(() => Reflect.get(window, "copiedDraft"))).toEqual(draft);
@@ -146,6 +151,48 @@ test("Every category and service maps to a valid enquiry choice", async ({ page 
     }
   }
 });
+
+for (const width of [1440, 390]) {
+  test(`Owner CTA and Contact tabs preserve enquiry selection at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/list-your-property/");
+    await expect(page.locator("form")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Ready to discuss your property?" })).toBeVisible();
+    await page.getByRole("link", { name: "Prepare owner enquiry" }).click();
+    await page.getByRole("link", { name: "Submit Property Enquiry", exact: true }).click();
+    await expect(page).toHaveURL("/contact/?intent=sell");
+
+    const tabs = page.getByRole("navigation", { name: "Enquiry type" });
+    const active = tabs.locator('[aria-current="page"]');
+    await expect(active).toHaveText("Sell property");
+    await expect(page.getByRole("checkbox", { name: "Lease" })).toBeVisible();
+    await expect(page.locator(".enquiry-form")).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+
+    for (const [label, path] of [
+      ["General enquiry", "/contact/"],
+      ["Buy or invest", "/contact/?intent=buy"],
+      ["Property services", "/contact/?intent=service"],
+      ["Sell property", "/contact/?intent=sell"],
+    ]) {
+      await tabs.getByRole("link", { name: label, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(active).toHaveText(label);
+      await expect(page.getByRole("form", { name: label })).toBeVisible();
+    }
+    await page.goBack();
+    await expect(active).toHaveText("Property services");
+    await page.goForward();
+    await expect(active).toHaveText("Sell property");
+    await page.reload();
+    await expect(active).toHaveText("Sell property");
+    await page.goto("/contact/?type=sell");
+    await expect(active).toHaveText("Sell property");
+    await expect(page.getByRole("checkbox", { name: "Rent" })).toBeVisible();
+    await page.goto("/contact/");
+    await expect(active).toHaveText("General enquiry");
+  });
+}
 
 test("Unrecognised URL selections are ignored and a blocked clipboard has a manual fallback", async ({
   page,

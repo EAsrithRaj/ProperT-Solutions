@@ -1,7 +1,6 @@
 import { SiteLink } from "@/components/SiteLink";
 import { pageMeta } from "@/content/metadata";
 import { Picture } from "@/components/Editorial";
-import { Enquiry } from "@/components/enquiries/Enquiry";
 import { Office } from "@/components/enquiries/Office";
 import { Arrow } from "@/components/Icons";
 import "../enquiries.css";
@@ -36,7 +35,7 @@ export default function OwnerPage() {
           </figure>
         </div>
       </header>
-      <div id="owner-enquiry" className="wrap owner-page section-space">
+      <div className="wrap owner-page section-space">
         <section className="owner-information">
           <p className="label eyebrow">Before you begin</p>
           <h2>
@@ -54,16 +53,17 @@ export default function OwnerPage() {
             Read the owner’s guide <Arrow direction="out" />
           </SiteLink>
         </section>
-        <section className="contact-panel owner-panel" aria-label="Owner enquiry">
-          <h2>
-            Property <em>details.</em>
+        <section id="owner-enquiry" className="contact-panel owner-cta" aria-labelledby="owner-cta-heading">
+          <h2 id="owner-cta-heading">
+            Ready to discuss <em>your property?</em>
           </h2>
-          <noscript>
-            <p className="body-copy">
-              Contact the office directly or enable JavaScript to prepare your draft.
-            </p>
-          </noscript>
-          <Enquiry intent="sell" />
+          <p className="body-copy">
+            Whether you are considering selling, renting or leasing your property, our team can help you
+            take the next step.
+          </p>
+          <SiteLink href="/contact/?intent=sell" className="button">
+            Submit Property Enquiry <Arrow />
+          </SiteLink>
         </section>
         <Office />
       </div>

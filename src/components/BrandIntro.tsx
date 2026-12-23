@@ -72,7 +72,7 @@ export function BrandIntro() {
             },
           ],
           0,
-          1670,
+          2500,
         ).effect!.updateTiming({ easing: "linear" });
         animate(
           rest,
@@ -81,13 +81,13 @@ export function BrandIntro() {
             { opacity: 1, transform: "translateY(0)" },
           ],
           0,
-          180,
+          300,
         );
-        animate(rest, [{ opacity: 1 }, { opacity: 0 }], 510, 205).effect!.updateTiming({ fill: "forwards" });
+        animate(rest, [{ opacity: 1 }, { opacity: 0 }], 700, 300).effect!.updateTiming({ fill: "forwards" });
         logo
           .querySelectorAll(".brand-symbol, .brand-name img")
-          .forEach((element, i) => animate(element, [{ opacity: 0 }, { opacity: 1 }], 1150 + i * 90, 340));
-        const fade = animate(overlay, [{ opacity: 1 }, { opacity: 0 }], 1660, 340);
+          .forEach((element, i) => animate(element, [{ opacity: 0 }, { opacity: 1 }], 1700 + i * 100, 450));
+        const fade = animate(overlay, [{ opacity: 1 }, { opacity: 0 }], 2450, 450);
         fade.onfinish = end;
       } catch {
         end();
@@ -100,7 +100,7 @@ export function BrandIntro() {
       if (reduced.matches || !Element.prototype.animate) return end();
       window.scrollTo({ top: 0, behavior: "instant" });
       root.dataset.intro = "start";
-      timeout = window.setTimeout(end, 2400);
+      timeout = window.setTimeout(end, 3600);
       frame = requestAnimationFrame(run);
     }
 

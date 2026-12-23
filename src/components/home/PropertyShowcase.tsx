@@ -60,8 +60,6 @@ export function PropertyShowcase() {
           )}
         </SiteLink>
         <figcaption className="caption">
-          <span>{current.examples}</span>
-          <span>Illustration only</span>
         </figcaption>
       </figure>
     </div>

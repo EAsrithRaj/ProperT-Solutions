@@ -77,7 +77,6 @@ export default function AboutPage() {
         <div className="wrap section-space split-feature">
           <figure>
             <Picture art="plans" />
-            <figcaption className="caption">Architectural illustration</figcaption>
           </figure>
           <div>
             <p className="label eyebrow">Experience &amp; expertise</p>

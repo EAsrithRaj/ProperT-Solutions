@@ -288,8 +288,12 @@
   justify-content: flex-end;
   color: var(--muted);
 }
-.owner-panel h2 {
-  margin-bottom: 30px;
+.owner-cta {
+  scroll-margin-top: 110px;
+}
+.owner-cta .body-copy {
+  margin-top: 23px;
+  max-width: 32em;
 }
 .owner-information .body-copy {
   margin-top: 23px;

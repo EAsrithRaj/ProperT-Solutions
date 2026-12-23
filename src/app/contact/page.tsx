@@ -7,7 +7,7 @@ import "../enquiries.css";
 export const metadata = pageMeta(
   "Contact Us",
   "/contact/",
-  "Find the ProperTsolutions office in Nagole, Hyderabad, or prepare an enquiry for buying, investing or property services.",
+  "Find the ProperTsolutions office in Nagole, Hyderabad, or prepare an enquiry for buying, investing, selling, renting, leasing or property services.",
 );
 
 export default function ContactPage() {

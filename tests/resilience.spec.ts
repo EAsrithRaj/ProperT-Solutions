@@ -188,9 +188,10 @@ test("Without JavaScript the phone layout still exposes navigation, content and 
   const nav = page.getByRole("navigation", { name: "Main", exact: true });
   await expect(nav).toBeVisible();
   await nav.getByText("List Your Property").click();
-  await expect(page.locator(".owner-panel")).toContainText("enable JavaScript", { useInnerText: true });
+  await expect(page.locator(".owner-cta")).toContainText("Ready to discuss your property?");
   await expect(page.getByRole("button", { name: "Review draft" })).toHaveCount(0);
-  await nav.getByText("Contact Us").click();
+  await page.getByRole("link", { name: "Submit Property Enquiry" }).click();
+  await expect(page).toHaveURL("/contact/?intent=sell");
   await expect(page.locator(".office")).toContainText("Nagole");
   await expect(page.locator(".contact-panel")).toContainText("enable JavaScript");
   await page.close();

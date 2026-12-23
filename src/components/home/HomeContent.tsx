@@ -85,7 +85,6 @@ function Experience() {
         </div>
         <figure className="city-view">
           <Picture art="boulevard" sizes="90vw" />
-          <figcaption>Architectural illustration</figcaption>
         </figure>
         <div className="philosophy">
           <h3 className="label eyebrow">Our philosophy</h3>
