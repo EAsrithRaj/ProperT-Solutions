@@ -215,3 +215,46 @@ test("Unrecognised URL selections are ignored and a blocked clipboard has a manu
   await expect(page.getByRole("status")).toContainText("device’s Copy command");
   await expect(page.getByLabel("Enquiry draft")).toBeFocused();
 });
+
+test("Reopening or clearing a draft restores initial focus without stealing later focus", async ({
+  page,
+}) => {
+  await page.goto("/contact/?intent=sell");
+  const form = page.locator(".enquiry-form");
+  const fillAndReview = async () => {
+    await form.getByLabel("Full Name").fill("Test reader");
+    await form.getByLabel("Phone Number").fill("+91 90000 00000");
+    await form.getByRole("button", { name: "Review draft" }).click();
+    await expect(page.getByRole("heading", { name: "Review your draft" })).toBeFocused();
+  };
+
+  await fillAndReview();
+  await page.getByRole("button", { name: "Edit details" }).click();
+  await expect(form.getByLabel("Full Name")).toBeFocused();
+
+  await form.getByRole("button", { name: "Review draft" }).click();
+  await expect(page.getByRole("heading", { name: "Review your draft" })).toBeFocused();
+  await page.getByRole("button", { name: "Clear draft" }).click();
+  await expect(form.getByLabel("Full Name")).toBeFocused();
+
+  // Simulate moving to Phone Number on the exact commit that mounts the form back.
+  await fillAndReview();
+  await page.evaluate(() => {
+    const panel = document.querySelector(".contact-panel") ?? document.body;
+    const observer = new MutationObserver(() => {
+      const phone = document.querySelector<HTMLInputElement>('input[type="tel"]');
+      if (phone) {
+        phone.focus();
+        observer.disconnect();
+      }
+    });
+    observer.observe(panel, { childList: true, subtree: true });
+  });
+  await page.getByRole("button", { name: "Clear draft" }).click();
+  await expect(form.getByLabel("Phone Number")).toBeFocused();
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await expect(form.getByLabel("Phone Number")).toBeFocused();
+  await page.keyboard.type("+44 20 1234 5678");
+  await expect(form.getByLabel("Full Name")).toHaveValue("");
+  await expect(form.getByLabel("Phone Number")).toHaveValue("+44 20 1234 5678");
+});

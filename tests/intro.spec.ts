@@ -10,17 +10,17 @@ for (const width of [1440, 390]) {
     const duration = await page.locator(".intro").evaluate((overlay) =>
       overlay.getAnimations()[0].effect!.getComputedTiming().endTime,
     );
-    expect(duration).toBe(2000);
+    expect(duration).toBeCloseTo(2900, 5);
     const letter = page.locator(".site-header .signature-t");
     await expect(letter).toBeVisible();
     await page.waitForFunction(() => {
       const t = document.querySelector(".site-header .signature-t")!;
-      return Number(t.getAnimations()[0]?.currentTime) > 300;
+      return Number(t.getAnimations()[0]?.currentTime) > 450;
     });
     await page.screenshot({ path: info.outputPath("intro.png") });
     await page.waitForFunction(() => {
       const t = document.querySelector(".site-header .signature-t")!;
-      return Number(t.getAnimations()[0]?.currentTime) > 1060;
+      return Number(t.getAnimations()[0]?.currentTime) > 1590;
     });
     const centered = await letter.boundingBox();
     expect(centered).not.toBeNull();

@@ -34,14 +34,16 @@ test("The first letter turns orange and the rest disappear before it travels", a
         x: left + width / 2,
       };
     }
-    return [at(200), at(490), at(715), at(1110)];
+    return [at(300), at(700), at(725), at(1000), at(1660)];
   });
   expect(frames[0].color).toBe("rgb(32, 32, 30)");
-  expect(frames[1].color).toBe("rgb(237, 101, 39)");
   expect(frames[1].opacity).toBe("1");
-  expect(frames[2].opacity).toBe("0");
-  expect(frames[2].x).toBeCloseTo(frames[0].x, 0);
-  expect(frames[3].x).toBeCloseTo(page.viewportSize()!.width / 2, 0);
+  expect(frames[2].color).toBe("rgb(237, 101, 39)");
+  // The ELANGANA fade-out starts at 700 ms, 25 ms before the orange transition finishes at 725 ms.
+  expect(Number(frames[2].opacity)).toBeGreaterThan(0.99);
+  expect(frames[3].opacity).toBe("0");
+  expect(frames[3].x).toBeCloseTo(frames[0].x, 0);
+  expect(frames[4].x).toBeCloseTo(page.viewportSize()!.width / 2, 0);
   await page.keyboard.press("Escape");
   await expect(page.locator(".intro")).toBeHidden();
   await expect(page.getByRole("button", { name: "Replay intro" })).toHaveCount(0);

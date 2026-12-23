@@ -187,9 +187,18 @@ export function Enquiry({ intent, category = "", service = "" }: EnquiryProps) {
   }));
   const [review, setReview] = useState("");
   const form = useRef<HTMLFormElement>(null);
+  const restoreFocus = useRef(false);
   const buy = intent === "buy",
     sell = intent === "sell",
     general = intent === "general";
+
+  useEffect(() => {
+    if (review || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== document.documentElement) return;
+    form.current?.querySelector<HTMLElement>("select,textarea,input")?.focus();
+  }, [review]);
 
   function input(key: Exclude<keyof Draft, "transactions">) {
     return {
@@ -219,8 +228,8 @@ export function Enquiry({ intent, category = "", service = "" }: EnquiryProps) {
 
   function reopen(clear: boolean) {
     if (clear) setDraft(initial);
+    restoreFocus.current = true;
     setReview("");
-    requestAnimationFrame(() => form.current?.querySelector<HTMLElement>("select,textarea,input")?.focus());
   }
 
   if (review)
