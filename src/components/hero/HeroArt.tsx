@@ -1,10 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-const Hyderabad = dynamic(() => import("./Hyderabad"), { ssr: false });
+const LakeScene = dynamic(() => import("./LakeScene"), { ssr: false });
 
 class SceneBoundary extends Component<{ children: ReactNode; onError: () => void }> {
   state = { failed: false };
@@ -32,7 +31,7 @@ export function HeroArt() {
 
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const small = matchMedia("(max-width: 800px)");
+    const small = matchMedia("(max-width: 960px)");
     const root = document.documentElement;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     let webgl: boolean | undefined;
@@ -84,20 +83,21 @@ export function HeroArt() {
   return (
     <div className="hero-stage" ref={container} data-live={live}>
       <div className="hero-art">
-        <Image
-          src="/scene/hyderabad.webp"
-          alt="A miniature of Hyderabad with the standing Buddha at Hussain Sagar, Charminar and a rising orange sun"
-          className="hero-print"
-          width={1920}
-          height={1350}
-          sizes="(max-width: 800px) 96vw, 55vw"
-          preload
-          fetchPriority="high"
-        />
+        <picture>
+          <source media="(max-width: 520px)" srcSet="/scene/lake-mobile.webp" />
+          <source media="(max-width: 960px)" srcSet="/scene/lake-tablet.webp" />
+          <source media="(min-aspect-ratio: 19/10)" srcSet="/scene/lake-wide.webp" />
+          <img
+            src="/scene/lake.webp"
+            alt="An illustrated Hyderabad skyline showing the Buddha at Hussain Sagar, Charminar, Golconda Fort, Osmania General Hospital and the Durgam Cheruvu cable bridge"
+            className="hero-print"
+            fetchPriority="high"
+          />
+        </picture>
         {enabled && !failed && (
           <div className="hero-scene" aria-hidden="true">
             <SceneBoundary onError={onFailure}>
-              <Hyderabad
+              <LakeScene
                 active={visible && !paused}
                 compact={compact}
                 onReady={onReady}
@@ -106,6 +106,10 @@ export function HeroArt() {
             </SceneBoundary>
           </div>
         )}
+      </div>
+      <div className="hero-location">
+        <span className="label">Hussain Sagar</span>
+        <span>Hyderabad, Telangana</span>
       </div>
       {live && (
         <button

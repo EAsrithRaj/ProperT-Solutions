@@ -25,10 +25,10 @@ The development server skips Turbopack’s disk cache because a stale entry caus
 ## Review the experience
 
 - [Home](http://127.0.0.1:4173/) plays a 2-second introduction on the first direct visit to the home page in a tab. Use **Skip intro** or Escape to exit. A link to a specific section skips the introduction.
-- Move the pointer across the scene or swipe horizontally on the lake. The viewpoint changes while the figure remains still. Use the circular control to pause the water and camera. Reduced motion and supported browser data-saving preferences use the static render. Reduced motion also disables intro playback.
+- Move the pointer across the hero or drag horizontally on the lake. The Buddha turns slightly while the pedestal stays fixed. Use the circular control to pause the scene. Reduced motion and supported browser data-saving preferences use the static render. Reduced motion also disables intro playback.
 - [About](http://127.0.0.1:4173/about/) explains the orange T and the company’s approach. [Properties](http://127.0.0.1:4173/properties/) covers homes, commercial space, plots, agricultural land and farmhouses. [Services](http://127.0.0.1:4173/services/) links to eight individual service pages.
 - [Insights](http://127.0.0.1:4173/insights/) includes six original, printable articles. [Contact Us](http://127.0.0.1:4173/contact/) hosts all four enquiry forms. [List Your Property](http://127.0.0.1:4173/list-your-property/) provides owner guidance and links to the Sell Property enquiry on Contact Us. The footer links to the privacy policy, terms and disclaimer.
-- The [offline review](review/index.html) puts desktop and mobile recordings side by side and opens full-page captures. The [review notes](review/README.md) contain test results. The [artwork notes](artwork/README.md) explain the logo, original 3D model, image sources and rebuilding process.
+- The [hybrid hero review](review/hybrid-hero/README.md) includes desktop and mobile screenshots, performance measurements and the files changed. The [earlier site review](review/index.html) contains recordings and full-page captures from the original layout. The [artwork notes](artwork/README.md) explain the logo, 3D model, image sources and export process.
 
 ## Connect contact details when available
 

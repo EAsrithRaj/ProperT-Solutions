@@ -8,12 +8,36 @@ const file = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 await mkdir(file("../public/scene/"), { recursive: true });
 await encoder.ready;
 
-const data = await readFile(file("build/model.bin"));
+// Keep the original miniature and the hybrid monument in distinct output paths.
+const hybrid = process.argv[2] === "hybrid";
+const build = hybrid ? "build/hybrid" : "build";
+const data = await readFile(file(`${build}/model.bin`));
 const vertexCount = data.readUInt32LE(0);
 const indexCount = data.readUInt32LE(4);
 const positions = new Float32Array(data.buffer, data.byteOffset + 8, vertexCount * 5);
 const indices = new Uint32Array(data.buffer, data.byteOffset + 8 + positions.byteLength, indexCount);
 const [order, count] = encoder.reorderMesh(indices, true, true);
+let statueCount = 0;
+if (hybrid) {
+  // The sculpture begins above the top of the lotus. Partition triangles
+  // without duplicating the atlas, so the pedestal can stay fixed in the lake.
+  const figure = [];
+  const base = [];
+  const aboveLotus = new Uint8Array(count);
+  for (let i = 0; i < vertexCount; i++) {
+    aboveLotus[order[i]] = Number(positions[i * 5 + 1] > 2.649);
+  }
+  for (let i = 0; i < indexCount; i += 3) {
+    const tri = [indices[i], indices[i + 1], indices[i + 2]];
+    const above = tri.map((index) => aboveLotus[index]);
+    if (above.some(Boolean) !== above.every(Boolean)) throw Error("Triangle crosses the lotus joint");
+    (above[0] ? figure : base).push(...tri);
+  }
+  if (!figure.length || !base.length) throw Error("Missing statue or pedestal");
+  statueCount = figure.length;
+  indices.set(figure);
+  indices.set(base, statueCount);
+}
 const vertices = Buffer.alloc(count * 12);
 const min = [Infinity, Infinity, Infinity],
   max = [-Infinity, -Infinity, -Infinity];
@@ -44,7 +68,7 @@ const compressed = [
     0,
   ),
 ];
-const texture = await sharp(file("build/light.png"))
+const texture = await sharp(file(`${build}/light.png`))
   .webp({ quality: 87, effort: 6, smartSubsample: true })
   .toBuffer();
 const pad = (b, fill = 0) => Buffer.concat([b, Buffer.alloc((4 - (b.byteLength % 4)) % 4, fill)]);
@@ -115,6 +139,18 @@ const manifest = {
     { buffer: 0, byteOffset: byteAt(2), byteLength: texture.length },
   ],
 };
+if (hybrid) {
+  manifest.scenes[0].nodes = [0, 1];
+  manifest.nodes[0].name = "Buddha";
+  manifest.nodes.push({ ...manifest.nodes[0], name: "Pedestal", mesh: 1 });
+  manifest.accessors[2].count = statueCount;
+  manifest.accessors.push({
+    ...manifest.accessors[2],
+    byteOffset: statueCount * 4,
+    count: indexCount - statueCount,
+  });
+  manifest.meshes.push({ primitives: [{ ...manifest.meshes[0].primitives[0], indices: 3 }] });
+}
 const words = (...u32) => Buffer.from(new Uint32Array(u32).buffer);
 const json = pad(Buffer.from(JSON.stringify(manifest)), 32);
 const glb = Buffer.concat([
@@ -123,5 +159,5 @@ const glb = Buffer.concat([
   words(binary.length, 0x004e4942),
   binary,
 ]);
-await writeFile(file("../public/scene/hyderabad.glb"), glb);
+await writeFile(file(hybrid ? "../public/scene/monument.glb" : "../public/scene/hyderabad.glb"), glb);
 console.log({ vertices: count, triangles: indexCount / 3, texture: texture.length, bytes: glb.length });

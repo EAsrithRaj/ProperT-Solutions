@@ -11,7 +11,7 @@
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "prepare:images": "node artwork/sizes.mjs",
-    "prepare:hero": "node artwork/web-poster.mjs",
+    "prepare:hero": "node artwork/lake-posters.mjs",
     "prepare:previews": "node scripts/previews.mjs",
     "test": "playwright test",
     "measure": "node scripts/measure.mjs",

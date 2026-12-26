@@ -11,7 +11,30 @@ The source artwork is the supplied logo PDF, `Untitled design.pdf`, alongside `p
 
 The colour variables and type scale live in [globals.css](../src/app/globals.css). Instrument Serif provides the editorial headlines. Manrope provides the interface and reading text. Font files are packaged locally with their [licence notices](../public/licenses).
 
-## Hyderabad miniature
+## Hybrid homepage scene
+
+The homepage uses the original Monolith and Gibraltar Rock collections from [Hyderabad.blend](Hyderabad.blend). [hybrid.py](hybrid.py) straightens the viewpoint and bakes the stone under a warm key and cooler fill. It reads the Blender file without saving any changes. The separate [monument GLB](../public/scene/monument.glb) has 114,432 triangles and uses one 2,048 px lightmap. Meshopt and vertex quantisation keep it at 1.21 MB. Its two meshes let the Buddha turn while the pedestal stays in place.
+
+[LakeScene.tsx](../src/components/hero/LakeScene.tsx) places five independent architecture plates and a shore image at different depths. It damps the figure’s rotation to ±3° of yaw and gives the plates a small, depth-dependent horizontal shift. The six transparent WebP textures in [landmarks](../public/scene/landmarks) total 799 KB. The skyline includes a three-quarter Charminar, the lower Golconda ridge, a slim cable-bridge pylon and an illustrative clock-tower wing on the right. They were generated from the supplied hero reference and cut into separate assets. The depicted forms were compared with [UNESCO’s descriptions of Charminar and Golconda Fort](https://whc.unesco.org/en/tentativelists/5573/), [Osmania General Hospital](https://commons.wikimedia.org/wiki/File:A_View_of_Osmania_general_hospital.jpg) and [a view of the Durgam Cheruvu cable bridge by Mohammad Anees Qamar](https://commons.wikimedia.org/wiki/File:Durgam_Cheruvu_Cable_Bridge,_Hyderabad.jpg) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). These sources inform the artwork. The skyline is a composite, and details of the façade, cables and landscape are illustrative.
+
+[lake.ts](../src/components/hero/lake.ts) draws a horizontal water plane. A mirrored camera captures the sculpture, skyline and sun, and the shader adds Fresnel weighting, ripples and surface distortion. The reflections stay clearer near the bank and break into longer glints in the foreground. The mirror is reused when the scene is still. One transparent canvas covers the HTML headline with the statue’s silhouette. A separate CSS sun uses the original orange behind the text. Its counterpart in the reflection pass is hidden from the main camera.
+
+The static fallback uses transparent WebP renders from the same camera at desktop, wide, tablet and phone sizes. A visitor with reduced motion, data saving or unavailable WebGL gets the fallback. It also takes over if an asset fails to load or the graphics context is lost. Pausing, leaving the scene offscreen or hiding the browser tab stops animation.
+
+To regenerate the hybrid assets, use Blender 5.3 and the existing project dependencies.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup \
+  --disable-autoexec artwork/Hyderabad.blend --python-exit-code 1 --python artwork/hybrid.py
+node artwork/pack.mjs hybrid
+pnpm build
+pnpm prepare:hero
+pnpm build
+```
+
+The original miniature files and renderer remain available. The preceding homepage integration is in revision `cd584f8`. For rollback, restore its hero-specific changes in `src/app/page.tsx`, `src/app/globals.css` and `src/components/hero/HeroArt.tsx` and rebuild.
+
+## Original Hyderabad miniature
 
 Open [Hyderabad.blend](Hyderabad.blend) in Blender 5.3 to examine the 46 scene objects, including the camera, lighting and 42 model parts. The front camera view is the hero. Render it to see the materials, lake and lighting. The model is grouped into collections for the Monolith, Gibraltar Rock, Lake, Sun and the different parts of the skyline.
 
@@ -61,14 +84,14 @@ The commands above prepare a Blender still for each view. For close-up inspectio
 render_propert_scene bake 48 4096
 node artwork/pack.mjs
 pnpm build
-pnpm prepare:hero
+node artwork/web-poster.mjs
 pnpm prepare:images
 pnpm build
 pnpm prepare:previews
 pnpm build
 ```
 
-The first build provides the model to Chrome. The hero step replaces the front Blender still with a transparent capture of the resting web camera, so the sun and reflections match when the scene becomes interactive. It needs Chrome and WebGL 2 on the artist’s machine. If WebGL is unavailable, skip that step to keep the Blender still. The next build makes the updated sizes available to the link preview generator. The final build includes those previews. None of the rendering commands is part of the normal site build.
+Run this block from a checkout of the original homepage integration. The first build provides the model to Chrome. The hero step replaces the front Blender still with a transparent capture of the resting web camera, so the sun and reflections match when the scene becomes interactive. It needs Chrome and WebGL 2 on the artist’s machine. If WebGL is unavailable, skip that step to keep the Blender still. The next build makes the updated sizes available to the link preview generator. The final build includes those previews. None of the rendering commands is part of the normal site build.
 
 The packing script expects the current scene bounds of ±12 Blender units per axis. If the model grows, update the packing scale and check the framing in both the Blender and browser cameras. Test the poster-to-canvas transition at desktop and phone sizes after a geometry or lighting change.
 

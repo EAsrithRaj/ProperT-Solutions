@@ -51,6 +51,13 @@ try {
     await page.locator('[data-live="true"]').waitFor({ timeout: 20000 });
     const live = await page.evaluate(() => Math.round(performance.now()));
     await page.waitForTimeout(500);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Performance.enable");
+    async function rendererMetrics() {
+      const { metrics } = await cdp.send("Performance.getMetrics");
+      return Object.fromEntries(metrics.map(({ name, value }) => [name, value]));
+    }
+    const before = await rendererMetrics();
     const report = await page.evaluate(async () => {
       const { metrics } = window;
       const canvas = document.querySelector(".hero-scene canvas");
@@ -66,6 +73,7 @@ try {
             if (move) {
               canvas.dispatchEvent(
                 new PointerEvent("pointermove", {
+                  bubbles: true,
                   clientX: rect.x + rect.width * (0.5 + 0.4 * Math.sin(elapsed * 0.004)),
                   clientY: rect.y + rect.height * (0.5 + 0.3 * Math.cos(elapsed * 0.003)),
                 }),
@@ -79,6 +87,10 @@ try {
       }
       const idle = await sample(1800);
       const moving = await sample(3250, true);
+      document.querySelector(".motion-toggle").click();
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      const paused = await sample(700);
+      document.querySelector(".motion-toggle").click();
       window.scrollTo({ top: innerHeight * 2, behavior: "instant" });
       await new Promise((resolve) => setTimeout(resolve, 400));
       const offscreen = await sample(850);
@@ -86,15 +98,21 @@ try {
       return {
         renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "unknown",
         buffer: [canvas.width, canvas.height],
-        fps: { idle, moving, offscreen },
-        bytes3D: requests.find((r) => r.name.endsWith(".glb"))?.encodedBodySize,
+        fps: { idle, moving, paused, offscreen },
+        sceneBytes: requests
+          .filter((r) => r.name.endsWith(".glb") || r.name.includes("/scene/landmarks/"))
+          .reduce((total, r) => total + r.encodedBodySize, 0),
         layoutShift: metrics.shifts.reduce((sum, v) => sum + v, 0),
         largestPaintMs: metrics.largestPaint,
         longestTaskMs: Math.max(...metrics.tasks, 0),
       };
     });
-    console.log({ width, liveMs: live, ...report, errors });
-    if (errors.length || !report.fps.moving || report.fps.offscreen) process.exitCode = 1;
+    const after = await rendererMetrics();
+    const sampleSeconds = after.Timestamp - before.Timestamp;
+    const rendererMainThreadPercent = Math.round((after.TaskDuration - before.TaskDuration) * 100 / sampleSeconds);
+    const jsHeapMiB = Number((after.JSHeapUsedSize / 1024 ** 2).toFixed(1));
+    console.log({ width, liveMs: live, ...report, rendererMainThreadPercent, jsHeapMiB, errors });
+    if (errors.length || !report.fps.moving || report.fps.paused || report.fps.offscreen) process.exitCode = 1;
     await page.close();
   }
 } finally {

@@ -19,13 +19,15 @@ export default function Home() {
       <BrandIntro />
       <section className="hero">
         <div className="wrap hero-grid">
+          <div className="hero-sun" aria-hidden="true" />
+          <h1>
+            Beyond Properties.
+            <br />
+            <em>Towards Possibilities.</em>
+          </h1>
+          <HeroArt />
           <div className="hero-content">
             <p className="label eyebrow">Integrated Real Estate Solutions</p>
-            <h1>
-              Beyond Properties.
-              <br />
-              <em>Towards Possibilities.</em>
-            </h1>
             <p className="hero-description">
               From finding the right property to making it your own, we bring real estate services together
               across Hyderabad.
@@ -39,7 +41,6 @@ export default function Home() {
               </SiteLink>
             </div>
           </div>
-          <HeroArt />
         </div>
         <div className="wrap hero-base">
           <a href="#businesses" className="label">

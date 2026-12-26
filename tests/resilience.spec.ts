@@ -111,11 +111,11 @@ test("A broken model keeps the poster visible and a return visit can recover", a
   });
   await page.addInitScript(() => sessionStorage.setItem("propert.intro", "seen"));
   await page.route(
-    "**/hyderabad.glb",
+    "**/monument.glb",
     (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body: "Damaged model" }),
     { times: 1 },
   );
-  const result = page.waitForResponse("**/hyderabad.glb");
+  const result = page.waitForResponse("**/monument.glb");
   await page.goto("/");
   await result;
   await expect(page.locator(".hero-scene")).toHaveCount(0);
